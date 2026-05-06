@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Alarm Clock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">⏰</span>
+      <span class="logo-text">ALARM CLOCK</span>
+    </div>
+    <button id="notif-btn" class="notif-btn" title="通知を許可">🔔 通知を許可</button>
+  </header>
+
+  <main>
+    <!-- 時計 -->
+    <section class="clock-section">
+      <div class="clock-wrapper">
+        <div id="clock" class="clock">00:00:00</div>
+        <div id="date-display" class="date-display"></div>
+      </div>
+    </section>
+
+    <!-- アラーム追加フォーム -->
+    <section class="form-section">
+      <h2 class="section-title">アラームを追加</h2>
+      <div class="form-card">
+        <div class="form-row">
+          <div class="input-group">
+            <label for="alarm-time">時刻</label>
+            <input type="time" id="alarm-time" class="input-time" />
+          </div>
+          <div class="input-group">
+            <label for="alarm-label">ラベル（任意）</label>
+            <input type="text" id="alarm-label" class="input-text" placeholder="例: 朝の起床" maxlength="30" />
+          </div>
+        </div>
+        <button id="add-btn" class="btn-add">+ アラームを追加</button>
+      </div>
+    </section>
+
+    <!-- アラーム一覧 -->
+    <section class="list-section">
+      <h2 class="section-title">アラーム一覧</h2>
+      <div id="alarm-list" class="alarm-list">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">🌙</div>
+          <p>アラームはまだ設定されていません</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- アラーム発火モーダル -->
+  <div id="alarm-modal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-pulse">⏰</div>
+      <h2 class="modal-title">アラーム！</h2>
+      <p id="modal-label" class="modal-label"></p>
+      <p id="modal-time" class="modal-time"></p>
+      <div class="modal-actions">
+        <button id="snooze-btn" class="btn-snooze">💤 スヌーズ (5分)</button>
+        <button id="stop-btn" class="btn-stop">✓ 止める</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
